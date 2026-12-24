@@ -8,7 +8,7 @@ REPEATS = 50000
 SEED = 2029
 
 
-def repeat_report(p, R, plans):
+def simulate_waves(p, R, plans):
     """Три плана в порядке «поровну», без штрафа, со штрафом. Раздел 8.2."""
     rng = np.random.default_rng(2028)
     values = np.empty((1_000, len(plans), len(p)), dtype=int)
@@ -16,7 +16,11 @@ def repeat_report(p, R, plans):
         new_R = rng.poisson(COST_PILOT * R) / COST_PILOT
         for j, x in enumerate(plans):
             values[k, j] = rng.poisson(BUDGET * (new_R @ x))
-    mse = np.mean((values - GOAL*p)**2, axis=2)
+    return values, np.mean((values - GOAL*p)**2, axis=2)
+
+
+def repeat_report(p, R, plans):
+    values, mse = simulate_waves(p, R, plans)
     shares = values / values.sum(axis=-1, keepdims=True)
     return dict(rmse=np.sqrt(mse.mean(axis=0)).tolist(),
                 tv=(50*np.abs(shares-p).sum(axis=2).mean(axis=0)).tolist(),

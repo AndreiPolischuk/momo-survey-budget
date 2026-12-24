@@ -81,3 +81,5 @@ def run():
 
 if __name__ == "__main__":
     run()
+    from report_series import reproduce
+    reproduce()

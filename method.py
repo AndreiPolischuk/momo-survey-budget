@@ -22,7 +22,8 @@ def project(v):
 
 
 def solve(A, p, lam=PENALTY, *, method="pg", tol=1e-7, reward=None,
-          x0=None, keep_history=False, max_steps=100_000, step_factor=1.):
+          x0=None, keep_history=False, max_steps=100_000, step_factor=1.,
+          observer=None, return_at_limit=False, constant=None):
     """Минимизировать f(x) − rewardᵀx. Остановка по зазору Франка – Вульфа."""
     if method not in ("pg", "kl"):
         raise ValueError("Ожидается pg или kl")
@@ -34,6 +35,9 @@ def solve(A, p, lam=PENALTY, *, method="pg", tol=1e-7, reward=None,
         if np.min(x)<=0:
             raise ValueError("Для KL нужны положительные начальные доли")
         logx = np.log(x)
+    if constant is not None:
+        const = constant
+    elif method == "kl":
         const = np.max(np.sum(A*A, axis=0)) + lam
     else:
         const = np.linalg.norm(A, 2)**2 + lam
@@ -44,11 +48,15 @@ def solve(A, p, lam=PENALTY, *, method="pg", tol=1e-7, reward=None,
         if reward is not None:
             g -= reward
         gap = float(g @ x - g.min())
+        if observer is not None:
+            observer(k, x, gap)
         if keep_history:
             history.append(gap)
         if gap <= tol:
             return Solution(x, k, gap, history)
         if k == max_steps:
+            if return_at_limit:
+                return Solution(x, k, gap, history)
             break
         if method == "pg":
             x = project(x - step*g)
