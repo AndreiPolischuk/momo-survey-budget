@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Квота 60+ · Дополнительный эксперимент по МОМО</title>
+<style>
+:root {--ink:#102d39;--teal:#007763;--toned:#e5f4ed;--dim:#465f69;--grid:#c9d8d6;--pale:#a9bfca;--paper:#f8faf8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1120px,91vw);margin:0 auto;padding:31px 0 46px}
+header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-bottom:15px;border-bottom:1px solid var(--grid);color:var(--dim);font-size:14px}
+header b{color:var(--teal);font-size:13px;letter-spacing:.075em;text-transform:uppercase}
+h1,h2,p{margin:0}h1{font-size:clamp(29px,3.8vw,48px);font-weight:730;letter-spacing:-.034em;line-height:1.13;margin:28px 0 10px}
+.intro{color:var(--dim);max-width:950px;font-size:18px;text-wrap:pretty}
+fieldset{padding:0;margin:29px 0 0;border:none;min-width:0}legend{padding:0;margin:0 0 12px;font-size:16px;font-weight:650}
+.options{display:flex;gap:10px;flex-wrap:wrap}
+.options label{cursor:pointer;position:relative;flex:0 1 auto}
+input{position:absolute;opacity:0;width:1px;height:1px}
+.options span{display:block;border:1px solid #aebfbe;border-radius:8px;color:var(--ink);font-size:16px;font-weight:600;line-height:1.2;padding:11px 20px;transition:background .12s}
+input:checked+span{background:var(--ink);color:#fff;border-color:var(--ink)}
+input:focus-visible+span{outline:3px solid #c08027;outline-offset:3px}
+input:not(:checked)+span:hover{border-color:var(--teal);background:var(--toned)}
+.content{display:grid;grid-template-columns:31% 1fr;gap:4.7%;align-items:center;margin:32px 0 16px}
+#rate{color:var(--teal);font-size:clamp(56px,6.2vw,82px);font-weight:750;line-height:1.04;letter-spacing:-.055em}
+#frequencies{margin-top:7px;min-height:2.9em;font-size:17px;text-wrap:pretty}
+dl{margin:17px 0 0}
+dl>div{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-top:1px solid var(--grid);padding:10px 0}
+dt{color:var(--dim);font-size:15px}
+dd{font-weight:650;text-align:right;font-size:18px;white-space:nowrap;margin:0}
+figure{margin:0;min-width:0}
+figcaption{font-size:15px;display:flex;align-items:baseline;flex-wrap:wrap;justify-content:space-between;gap:5px 16px}
+.figlabel{font-weight:650;font-size:16px}.keys{display:flex;gap:18px;font-size:14px;color:var(--dim);flex-wrap:wrap}
+.keys span{display:flex;align-items:center;gap:6px}
+.keys span:before{display:block;content:'';width:12px;height:12px;background:var(--pale);border-radius:2px}
+.keys span+span:before{background:var(--teal)}
+svg{display:block;width:100%;height:auto;overflow:visible}
+#takeaway{margin-top:24px;padding:17px 22px 18px;font-size:18px;background:var(--toned);border-left:4px solid var(--teal);line-height:1.47;text-wrap:pretty}
+.more{margin-top:22px}
+details{border-top:1px solid var(--grid)}
+summary{padding:14px 0;color:var(--ink);font-weight:600;cursor:pointer;font-size:16px}
+details p{max-width:930px;margin-bottom:12px;color:var(--dim);font-size:16px}
+table{width:100%;font-size:15px;border-collapse:collapse;line-height:1.35;margin-bottom:13px}
+th,td{font-variant-numeric:tabular-nums;text-align:right;padding:10px 11px;border-bottom:1px solid var(--grid);vertical-align:bottom}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:600}
+tr.sel td{font-weight:650;color:var(--teal);background:var(--toned)}
+.small{color:var(--dim);font-size:14px}
+.table{overflow:auto}
+footer{padding-top:17px;color:var(--dim);font-size:13px;border-top:1px solid var(--grid)}
+@media(max-width:820px){
+ .content{grid-template-columns:1fr;gap:25px;margin-top:24px}
+ .stats{display:grid;grid-template-columns:47% 1fr;gap:5%}
+ dl{margin:0}dl>div{padding:6px 0}
+ .options span{font-size:15px;padding:11px 14px}
+ .options{gap:7px}
+}
+@media(max-width:600px){
+ main{width:90vw;padding:21px 0 28px}
+ header{flex-direction:column;gap:4px;padding-bottom:12px}header b{font-size:11.5px}
+ header,.small{font-size:13px}
+ h1{margin-top:20px;font-size:32px}
+ .intro{font-size:16px}fieldset{margin-top:19px}
+ .options{display:grid;grid-template-columns:1fr 1fr}
+ .options span{font-size:14px;padding:12px 4px;text-align:center}
+ #frequencies{font-size:15px;min-height:0;margin-top:3px}
+ .stats{grid-template-columns:1fr;gap:12px}
+ .freqbox{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:17px}
+ #rate{font-size:48px}dl>div{padding:6px 0}dd{font-size:17px}
+ figcaption{gap:7px}.figlabel{font-size:15px}
+ .content{gap:14px}#takeaway{font-size:16px;padding:13px 15px;margin-top:16px}
+ .more{margin-top:16px}details p{font-size:15px}
+ table{font-size:13px;min-width:545px}
+}
+@media print{
+ main{width:100%;padding:0} .options span{padding:6px 11px}
+ body{background:white;-webkit-print-color-adjust:exact;print-color-adjust:exact;font-size:14px}
+ .content{display:grid;grid-template-columns:32% auto;gap:3%;margin-top:17px}.stats{display:block}
+ #takeaway,.intro{font-size:15px} h1{font-size:30px}
+ details,figure{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<main>
+<header><b>МОМО &nbsp; / &nbsp; Дополнительный эксперимент</b><span>Синтетические данные</span></header>
+<h1>Шанс собрать 500 анкет в группе 60+</h1>
+<p class="intro">Во всех планах мы тратим 500&nbsp;000&nbsp;₽ на опрос. Меняем только требование к числу ожидаемых ответов от людей 60&nbsp;лет и старше. Для каждого плана моделируем 50&nbsp;000 опросов.</p>
+<noscript><style>fieldset,.content,#takeaway,#all{display:none}</style>
+<p style="margin:22px 0">При исходном плане квота выполнена в 32,2% опросов. Если ожидать ровно 500 анкет, нужный минимум наберётся примерно в половине опросов.</p>
+<div class="table"><table><thead><tr><th>Прогноз для 60+</th><th>Набрали не меньше 500</th><th>Перенос бюджета</th><th>RMSE прогноза</th></tr></thead><tbody>
+<tr><td>481</td><td>32,2%</td><td>0 ₽</td><td>3,81</td></tr>
+<tr><td>500</td><td>49,9%</td><td>12 979 ₽</td><td>3,43</td></tr>
+<tr><td>540</td><td>80,7%</td><td>39 984 ₽</td><td>4,82</td></tr>
+<tr><td>560</td><td>89,7%</td><td>53 438 ₽</td><td>6,14</td></tr>
+</tbody></table></div><p>Чтобы переключать планы, откройте страницу в браузере с поддержкой JavaScript.</p></noscript>
+<fieldset>
+<legend>Выберите прогноз для группы 60+</legend>
+<div class="options">
+<label><input name="plan" type="radio" value="0"><span>481 · из отчёта</span></label>
+<label><input name="plan" type="radio" value="1" checked><span>500 ответов</span></label>
+<label><input name="plan" type="radio" value="2"><span>540 ответов</span></label>
+<label><input name="plan" type="radio" value="3"><span>560 ответов</span></label>
+</div>
+</fieldset>
+<div class="content">
+<section class="stats" aria-live="polite">
+<div class="freqbox"><div id="rate"></div><p id="frequencies"></p></div>
+<dl>
+<div><dt>Перенос между площадками</dt><dd id="moved"></dd></div>
+<div><dt>Общий прогноз, анкет</dt><dd id="volume"></dd></div>
+<div><dt>Ошибка по 24 квотам, анкет</dt><dd id="rmse"></dd></div>
+</dl>
+</section>
+<figure>
+<figcaption><span class="figlabel">Доля опросов</span><span class="keys"><span>Меньше 500</span><span>500 и больше</span></span></figcaption>
+<svg id="hist" role="img"></svg>
+</figure>
+</div>
+<p id="takeaway" aria-live="polite"></p>
+<div class="more">
+<details id="all"><summary>Сравнить четыре плана</summary>
+<div class="table"><table><thead><tr><th>Прогноз<br>для 60+</th><th>Набрали не меньше<br>500 анкет</th><th>Перенос<br>бюджета</th><th>Всего анкет<br>по прогнозу</th><th>Ошибка по 24 квотам<br>в анкетах</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="small">Перенос считаем относительно плана из отчёта. Это деньги, которые нужно направить другим площадкам при том же общем бюджете. Ошибку считаем по прогнозу до случайного набора.</p>
+</details>
+<details><summary>Что изменится, если убрать перекос в составе аудитории</summary>
+<p>В исходном генераторе у молодых людей больше шансов попасть в онлайн-аудиторию. Мы проверили, зависит ли выигрыш от этого допущения. Во втором сценарии убрали поправки на возраст и образование. Площадки по-прежнему отличаются ценой анкеты и составом аудитории.</p>
+<div class="table"><table>
+<thead><tr><th>Состав аудитории</th><th>Поровну</th><th>По модели</th></tr></thead>
+<tbody><tr><td>Как в отчёте</td><td>37,04</td><td>17,98</td></tr>
+<tr><td>Без поправок на возраст и образование</td><td>20,19</td><td>14,02</td></tr></tbody>
+</table></div>
+<p class="small">В каждом сценарии мы сгенерировали 100 новых наборов площадок и провели по 1&nbsp;000 модельных опросов на каждом. В таблице приведена медиана среднеквадратичной ошибки по 24 квотам в анкетах. Здесь сравниваем равные расходы с исходной моделью без дополнительного порога для группы 60+.</p>
+<p>В обоих сценариях ошибка в опросах снизилась на всех 100 наборах. Без поправок выигрыш меньше. Эти результаты относятся к синтетическим данным.</p>
+</details>
+<details><summary>Как устроен эксперимент</summary>
+<p>В исходном плане ожидаем 480,73 ответа от людей 60 лет и старше. В трёх новых планах требуем, чтобы сумма прогнозов для этой группы была не меньше 500, 540 или 560 анкет. Плановые квоты по всем 24 группам оставляем прежними. Вес штрафа за концентрацию расходов остаётся равным 0,05.</p>
+<p>Для каждого порога заново решаем задачу проекционным градиентным спуском. Подбираем множитель дополнительного ограничения делением отрезка пополам. При оценке результата всегда проверяем один и тот же минимум в 500 анкет.</p>
+<p>В каждом опросе сначала моделируем отдачу площадок по пробной закупке на 5&nbsp;000&nbsp;₽. Для всех планов она общая. Затем независимо разыгрываем число ответов для каждого плана. Оба этапа используют распределение Пуассона, как в разделе 8.2 отчёта. В новом опыте используем зерно 2029.</p>
+<p>Каждый столбец на графике охватывает 10 соседних значений. Вертикальная линия отмечает квоту. Среднеквадратичная ошибка (RMSE) показывает, насколько ожидаемые числа анкет отклоняются от исходных квот по 24 группам. Меньшее значение лучше. Доли успешных опросов округлены до десятых долей процента.</p>
+</details>
+</div>
+<footer>Дополнение к расчётам по разделам 7.1 и 8.2 отчёта. Полученные частоты относятся к этой модели. На реальных площадках они могут отличаться.</footer>
+
+</main>
+<script>
+'use strict';
+const data={"bins": [250, 260, 270, 280, 290, 300, 310, 320, 330, 340, 350, 360, 370, 380, 390, 400, 410, 420, 430, 440, 450, 460, 470, 480, 490, 500, 510, 520, 530, 540, 550, 560, 570, 580, 590, 600, 610, 620, 630, 640, 650, 660, 670, 680, 690, 700, 710, 720, 730, 740, 750, 760, 770, 780, 790, 800, 810], "seed": 2029, "n": 50000, "rows": [{"floor": 0, "total": 2026.987334774981, "older": 480.72886501395953, "rmse": 3.806213435518737, "tv": 1.5786279762070248, "effective": 52.141443479236194, "active": 77, "loss": 0.00027292683589298633, "moved": 0.0, "hits": 16085, "n": 50000, "hit_pct": 32.17, "realized_mean": 480.91, "certificate": 9.970299030392232e-08, "multiplier": 0.0, "hist": [0, 0, 0, 0, 0, 0, 0, 1, 6, 9, 25, 89, 119, 287, 512, 818, 1356, 2056, 2645, 3334, 4139, 4546, 4737, 4671, 4565, 3991, 3417, 2642, 2020, 1461, 989, 663, 401, 226, 139, 70, 42, 14, 4, 4, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"floor": 500, "total": 2042.9110728377723, "older": 500.0000006337711, "rmse": 3.434963179146847, "tv": 1.2571491111680126, "effective": 50.29968787112993, "active": 74, "loss": 0.00028241789295721607, "moved": 12979.477438340376, "hits": 24934, "n": 50000, "hit_pct": 49.868, "realized_mean": 500.10114, "certificate": 1.0502964552408635e-11, "multiplier": 0.001970761120319366, "hist": [0, 0, 0, 0, 0, 0, 0, 0, 2, 3, 3, 22, 41, 89, 179, 346, 599, 1000, 1425, 2125, 2703, 3385, 4011, 4479, 4654, 4592, 4418, 3805, 3240, 2629, 2022, 1500, 1064, 670, 424, 267, 154, 77, 44, 15, 8, 2, 2, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"floor": 540, "total": 2076.180875807154, "older": 540.0000004710693, "rmse": 4.824092029163429, "tv": 1.7895485577906127, "effective": 46.0391282240218, "active": 73, "loss": 0.0003628319555016525, "moved": 39984.02759582669, "hits": 40340, "n": 50000, "hit_pct": 80.67999999999999, "realized_mean": 540.02356, "certificate": 1.1345646334583202e-11, "multiplier": 0.006078512370586396, "hist": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 11, 17, 35, 81, 156, 310, 532, 743, 1145, 1607, 2202, 2817, 3263, 3754, 4198, 4220, 4256, 3972, 3600, 3286, 2590, 2144, 1584, 1165, 865, 563, 363, 216, 138, 71, 47, 20, 7, 10, 6, 2, 0, 0, 0, 0, 0, 0, 0]}, {"floor": 560, "total": 2092.8282982310725, "older": 560.0000002563236, "rmse": 6.135588439508205, "tv": 2.4178207663501463, "effective": 43.782446705117756, "active": 71, "loss": 0.0004339414282951532, "moved": 53437.81560215808, "hits": 44866, "n": 50000, "hit_pct": 89.732, "realized_mean": 559.94866, "certificate": 1.095073972537281e-11, "multiplier": 0.00814496334642172, "hist": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 2, 22, 24, 66, 100, 201, 344, 531, 873, 1217, 1752, 2210, 2703, 3228, 3662, 4057, 4108, 4137, 3899, 3612, 3132, 2556, 2192, 1586, 1227, 884, 591, 434, 259, 174, 104, 43, 36, 7, 12, 5, 6, 0, 2, 0, 0, 0]}]};
+const $=id=>document.getElementById(id);
+const fmt=(n,d=0)=>n.toLocaleString('ru-RU',{minimumFractionDigits:d,maximumFractionDigits:d,useGrouping:true});
+const pct=n=>fmt(n,1)+'%';
+const money=n=>fmt(n)+' ₽';
+let index=1;
+const summaries=[
+ 'В исходном плане ожидаем около 481 анкеты. Квоту в 500 ответов удаётся выполнить примерно в каждом третьем опросе.',
+ 'Даже при прогнозе в 500 ответов примерно в половине опросов людей будет меньше, чем нужно. Чтобы получить такой прогноз, придётся перенести между площадками около 13 тысяч рублей.',
+ 'При прогнозе в 540 ответов квоту выполняем примерно в четырёх опросах из пяти. Нужно перенести около 40 тысяч рублей. Ошибка по 24 квотам вырастает с 3,81 до 4,82 анкеты.',
+ 'С прогнозом в 560 ответов квоту выполняем примерно в девяти опросах из десяти. Ошибка по 24 квотам растёт до 6,14 анкеты. Если все группы одинаково важны, такой запас может оказаться слишком большим.'
+];
+function draw(){
+ const row=data.rows[index],svg=$('hist');
+ const w=Math.max(270,Math.round(svg.getBoundingClientRect().width)),small=w<490;
+ const h=small?222:282,left=small?34:43,right=small?8:16,top=32,base=h-49,txt=small?11.2:13.6;
+ const low=data.bins[0],high=data.bins[data.bins.length-1];
+ const x=v=>left+(v-low)/(high-low)*(w-left-right);
+ const y=v=>base-(base-top)*v/10;
+ svg.setAttribute('viewBox','0 0 '+w+' '+h);
+ svg.setAttribute('aria-label','Распределение количества анкет от людей 60 лет и старше. Не меньше 500 анкет набрали в '+pct(row.hit_pct)+' опросов.');
+ let html='';
+ const label=(xx,yy,text,align='middle',fill='#475f6a',weight=400)=>'<text x="'+xx+'" y="'+yy+'" text-anchor="'+align+'" fill="'+fill+'" font-size="'+txt+'" font-weight="'+weight+'">'+text+'</text>';
+ for(let v=0;v<=10;v+=2){
+    html+='<line x1="'+left+'" y1="'+y(v)+'" x2="'+(w-right)+'" y2="'+y(v)+'" stroke="#cfddda"/>';
+    html+=label(left-6,y(v)+4,v+'%','end');
+ }
+ const step=x(310)-x(300);
+ for(let i=0;i<row.hist.length;i++){
+    const a=data.bins[i],count=row.hist[i],p=100*count/row.n;
+    if(a<low||a>=high||!count)continue;
+    const height=base-y(p);
+    html+='<rect x="'+(x(a)+.6)+'" y="'+y(p)+'" width="'+(step-1.2)+'" height="'+height+'" rx="0.8" fill="'+(a>=500?'#007763':'#a9bfca')+'"><title>'+a+'–'+(a+9)+' анкет · '+fmt(count)+' опросов ('+fmt(p,2)+'%)</title></rect>';
+ }
+ for(let a=300;a<=800;a+=small?100:50)html+=label(x(a),base+19,String(a));
+ html+='<line x1="'+x(500)+'" x2="'+x(500)+'" y1="23" y2="'+base+'" stroke="#102d39" stroke-width="1.6" stroke-dasharray="4 3"/>';
+ html+=label(x(500),15,'Квота 500','middle','#102d39',650);
+ html+=label((left+w-right)/2,h-4,'Анкеты от людей 60 лет и старше');
+ svg.innerHTML=html;
+}
+function update(k){
+ index=k;const row=data.rows[index];
+ $('rate').textContent=pct(row.hit_pct);
+ $('frequencies').textContent='В '+fmt(row.hits)+' из '+fmt(row.n)+' опросов набрали хотя бы 500 анкет в группе 60+.';
+ $('moved').textContent=money(row.moved);
+ $('volume').textContent=fmt(row.total);
+ $('rmse').textContent=fmt(row.rmse,2);
+ $('takeaway').textContent=summaries[index];
+ $('rows').innerHTML=data.rows.map((r,j)=>'<tr class="'+(j===index?'sel':'')+'"><td>'+fmt(r.older)+'</td><td>'+pct(r.hit_pct)+'</td><td>'+money(r.moved)+'</td><td>'+fmt(r.total)+'</td><td>'+fmt(r.rmse,2)+'</td></tr>').join('');
+ draw();
+}
+document.querySelectorAll('input[name=plan]').forEach(input=>input.addEventListener('change',()=>update(Number(input.value))));
+window.addEventListener('resize',draw);
+update(Number(document.querySelector('input[name=plan]:checked').value));
+</script>
+</body></html>
